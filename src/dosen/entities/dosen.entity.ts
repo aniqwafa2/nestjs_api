@@ -11,6 +11,7 @@ export class Dosen {
   @Column()
   name: string;
 
+  
   constructor(dosen: Partial<Dosen>) {
     Object.assign(this, dosen);
   }
