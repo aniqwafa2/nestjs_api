@@ -12,7 +12,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
         database: configService.getOrThrow('DATABASE_NAME'),
         username: configService.getOrThrow('DATABASE_USERNAME'),
         password: configService.getOrThrow('DATABASE_PASSWORD'),
-        autoLoadEntities:true,
+        autoLoadEntities: true,
         synchronize: configService.getOrThrow('DATABASE_SYNCHRONIZE'),
       }),
       inject: [ConfigService]

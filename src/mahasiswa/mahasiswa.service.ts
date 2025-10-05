@@ -1,4 +1,8 @@
-import { Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateMahasiswaDto } from './dto/create-mahasiswa.dto';
 import { UpdateMahasiswaDto } from './dto/update-mahasiswa.dto';
 import { Mahasiswa } from './entities/mahasiswa.entity';
@@ -15,27 +19,35 @@ export class MahasiswaService {
 
   async create(createMahasiswaDto: CreateMahasiswaDto) {
     const mahasiswa = new Mahasiswa(createMahasiswaDto);
-        try {
-          const status = await this.entityManager.save(mahasiswa);
-          return status;
-        } catch (error) {
-          console.error(error);
-          throw new InternalServerErrorException(
-            'Gagal menyimpan data. Terjadi kesalahan pada database.',
-          );
-        }
+    try {
+      const status = await this.entityManager.save(mahasiswa);
+      return status;
+    } catch (error) {
+      console.error(error);
+      throw new InternalServerErrorException(
+        'Gagal menyimpan data. Terjadi kesalahan pada database.',
+      );
+    }
   }
 
-  findAll() {
+  async findAll() {
     return this.mahasiswasRepository.find();
   }
 
   async findOne(id: number) {
-    const mahasiswa = await this.mahasiswasRepository.findOne({ where: { id } });
-        if (!mahasiswa) {
-          throw new NotFoundException(`mahasiswa dengan ID ${id} tidak ditemukan.`);
-        }
-        return mahasiswa;
+    const mahasiswa = await this.mahasiswasRepository.findOne({
+      where: { id },
+      relations: [
+        'enrolls',
+        'enrolls.jadwal',
+        'enrolls.jadwal.dosen',
+        'enrolls.jadwal.matakuliah',
+      ],
+    });
+    if (!mahasiswa) {
+      throw new NotFoundException(`mahasiswa dengan ID ${id} tidak ditemukan.`);
+    }
+    return mahasiswa;
   }
 
   async update(id: number, updateMahasiswaDto: UpdateMahasiswaDto) {

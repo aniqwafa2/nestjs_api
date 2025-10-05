@@ -35,7 +35,10 @@ export class DosenService {
   }
 
   async findOne(id: number) {
-    const dosen = await this.dosensRepository.findOne({ where: { id } });
+    const dosen = await this.dosensRepository.findOne({
+      where: { id },
+      relations: ['jadwals'],
+    });
     if (!dosen) {
       throw new NotFoundException(`Dosen dengan ID ${id} tidak ditemukan.`);
     }
